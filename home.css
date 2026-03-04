@@ -1,0 +1,287 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f2f2f2;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ========================= */
+/* TOPBAR */
+/* ========================= */
+.topbar {
+    background: #1e1e1e;
+    color: white;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.topbar .container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: flex-start;
+}
+
+/* ========================= */
+/* HEADER DEFAULT (Transparent) */
+/* ========================= */
+header {
+    position: absolute;  
+    top: 42px; /* below topbar */
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+/* ========================= */
+/* STICKY HEADER WHEN SCROLL */
+/* ========================= */
+header.sticky {
+    position: fixed;
+    top: 0;
+    background: #ffffff;
+    backdrop-filter: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 55px;
+}
+
+nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a.active {
+    color: #28a745;
+    border-bottom: 3px solid #28a745;
+    padding-bottom: 5px;
+}
+
+nav a:hover {
+    color: #28a745;
+}
+
+/* ========================= */
+/* HERO SECTION */
+/* ========================= */
+.hero {
+    height: 650px;
+    background: url('../images/hero.png') center center/cover no-repeat;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    font-weight: 800;
+    color: #6bc47c;
+}
+
+.hero-content h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #6bc47c;
+    margin-top: 15px;
+}
+
+/* ========================= */
+/* INTRO SECTION */
+/* ========================= */
+.intro {
+    background: #f7f7f7;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+.btn-green {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-green:hover {
+    background: #1e7e34;
+}
+
+/* ========================= */
+/* SERVICES SECTION */
+/* ========================= */
+.services-section {
+    padding: 100px 0;
+    background: #f7f7f7 url('../images/services-bg.jpeg') right center/contain no-repeat;
+}
+
+.services-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.service-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-link:hover .service-card {
+    transform: translateY(-8px);
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* ========================= */
+/* OUTLINE BUTTON */
+/* ========================= */
+.btn-outline {
+    margin-top: 10px;
+    padding: 8px 22px;
+    border: 2px solid #2c6db2;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline.green {
+    border-color: #28a745;
+}
+
+.btn-outline:hover {
+    background: #2c6db2;
+    color: white;
+}
+
+.btn-outline.green:hover {
+    background: #28a745;
+    color: white;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+footer {
+    background: #2e2e2e;
+    color: white;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.footer-logo {
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+@media (max-width: 768px) {
+
+    .topbar .container {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .services-section {
+        background-position: bottom;
+        background-size: cover;
+    }
+}
